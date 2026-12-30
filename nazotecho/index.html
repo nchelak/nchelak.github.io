@@ -13,6 +13,9 @@
   var ua = navigator.userAgent;
   var ios = "https://apps.apple.com/jp/app/id6838404555";
   var play = "https://play.google.com/store/apps/details?id=com.chelak.nazotecho";
+  // ?s=tiktok などで来た人を、Google Play の流入元(UTM)として数える
+  var m = /[?&]s=(tiktok|instagram|youtube)(?:&|$)/.exec(location.search);
+  if (m) play += "&referrer=" + encodeURIComponent("utm_source=" + m[1] + "&utm_medium=social&utm_campaign=shorts");
   if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document)) location.replace(ios);
   else if (/Android/.test(ua)) location.replace(play);
 })();
