@@ -17,10 +17,14 @@ h1{font-size:1.4rem;margin:0 0 4px;text-align:center}
 .app{display:flex;gap:14px;background:#2d211a;border:1px solid #54402f;border-radius:14px;padding:14px;margin:12px 0}
 .app img{width:76px;height:76px;border-radius:16px;flex:none}
 h2{font-size:1.05rem;margin:0}.app p{margin:2px 0 8px;font-size:.88rem;color:#d9c5a3}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.btns a{background:#ffcd5c;color:#2b1e14;font-weight:700;text-decoration:none;border-radius:10px;padding:9px 16px;font-size:.92rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
+.btns a{display:block;height:44px}.btns a img{display:block;border-radius:0}
+.btns a[data-os="ios"] img{width:auto;height:44px}
+/* Google Play の公式画像は上下に余白があるので、見た目の高さを App Store と同じ 44px にそろえる */
+.btns a[data-os="android"] img{width:auto;height:57.3px;margin:-6.65px 0}
 .other{margin-top:32px;padding-top:22px;border-top:1px solid #54402f}.other h3{font-size:1rem;margin:0;text-align:center}
 .foot{text-align:center;font-size:.85rem}.foot a{color:#d9c5a3}
+.legal{text-align:center;font-size:.72rem;color:#a8957a;margin-top:18px}
 </style>
 </head>
 <body>
@@ -28,18 +32,19 @@ h2{font-size:1.05rem;margin:0}.app p{margin:2px 0 8px;font-size:.88rem;color:#d9
 <h1>無料の脱出ゲーム<br>「ESCAPE」シリーズ</h1>
 <p class="lead">困ったらヒントあり。<br>どの作品から始めても遊べます。</p>
 <div id="apps">
-<div class="app"><img src="icon3.png" alt=""><div><h2>ESCAPE#3 和風の謎解き</h2><p>和室に隠された紙切れの謎を解く。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6835065223">App Store</a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape3">Google Play</a></div></div></div>
-<div class="app"><img src="icon1.png" alt=""><div><h2>洋館の謎解き</h2><p>レトロな書斎からの脱出。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6806768869">App Store</a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape1">Google Play</a></div></div></div>
-<div class="app"><img src="icon2.png" alt=""><div><h2>ESCAPE2 古代遺跡の謎解き</h2><p>石板の謎を解いて遺跡から脱出。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6813151314">App Store</a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape2">Google Play</a></div></div></div>
-<div class="app"><img src="icon5.png" alt=""><div><h2>ESCAPE#5 洞窟遺跡の謎解き</h2><p>洞窟の廃屋と結社の謎。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6844852468">App Store</a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape5">Google Play</a></div></div></div>
+<div class="app"><img src="icon3.png" alt=""><div><h2>ESCAPE#3 和風の謎解き</h2><p>和室に隠された紙切れの謎を解く。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6835065223"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape3"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
+<div class="app"><img src="icon1.png" alt=""><div><h2>洋館の謎解き</h2><p>レトロな書斎からの脱出。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6806768869"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape1"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
+<div class="app"><img src="icon2.png" alt=""><div><h2>ESCAPE2 古代遺跡の謎解き</h2><p>石板の謎を解いて遺跡から脱出。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6813151314"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape2"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
+<div class="app"><img src="icon5.png" alt=""><div><h2>ESCAPE#5 洞窟遺跡の謎解き</h2><p>洞窟の廃屋と結社の謎。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6844852468"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape5"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
 <!-- escape4 の iOS 版は審査中。公開されたら App Store のボタンを足す -->
-<div class="app" data-only="android"><img src="icon4.png" alt=""><div><h2>ESCAPE#4 深海研究所の謎解き</h2><p>浸水した海底の研究所からの脱出。（Android）</p><div class="btns"><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape4">Google Play</a></div></div></div>
+<div class="app" data-only="android"><img src="icon4.png" alt=""><div><h2>ESCAPE#4 深海研究所の謎解き</h2><p>浸水した海底の研究所からの脱出。（Android）</p><div class="btns"><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape4"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
 </div>
 <section class="other">
 <h3>1問ずつ解きたい人には</h3>
-<div class="app"><img src="icon_nazotecho.png" alt=""><div><h2>謎解き毎週新作 - 謎手帖</h2><p>毎週金曜19時に新しい謎が届く、無料の謎解きアプリ。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6838404555">App Store</a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.nazotecho">Google Play</a></div></div></div>
+<div class="app"><img src="icon_nazotecho.png" alt=""><div><h2>謎解き毎週新作 - 謎手帖</h2><p>毎週金曜19時に新しい謎が届く、無料の謎解きアプリ。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6838404555"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.nazotecho"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
 </section>
 <p class="foot"><a href="../privacy.html">プライバシーポリシー</a></p>
+<p class="legal">App Store は Apple Inc. のサービスマークです。Google Play および Google Play ロゴは Google LLC の商標です。</p>
 </main>
 <script>
 (function(){
