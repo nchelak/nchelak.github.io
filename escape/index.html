@@ -50,11 +50,12 @@ h2{font-size:1.05rem;margin:0}.app p{margin:2px 0 8px;font-size:.88rem;color:#d9
 (function(){
   var ua = navigator.userAgent;
   var os = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document) ? "ios" : /Android/.test(ua) ? "android" : "";
-  // ?s=tiktok などで来た人を、Google Play の流入元(UTM)として数える
-  var m = /[?&]s=(tiktok|instagram|youtube)(?:&|$)/.exec(location.search);
+  // ?s=tiktok などで来た人を、Google Play の流入元(UTM)として数える。印のないリンク(文字で入力した人など)は linkpage
+  var m = /[?&]s=(tiktok|instagram|youtube|threads)(?:&|$)/.exec(location.search);
+  var src = m ? m[1] : /(^|\.)threads\.(net|com)$/.test((document.referrer.match(/^https?:\/\/([^\/:]+)/) || [])[1] || "") ? "threads" : "linkpage";
   document.querySelectorAll("a[data-os]").forEach(function(a){
     if (os && a.dataset.os !== os) { a.remove(); return; }
-    if (m && a.dataset.os === "android") a.href += "&referrer=" + encodeURIComponent("utm_source=" + m[1] + "&utm_medium=social&utm_campaign=shorts");
+    if (a.dataset.os === "android") a.href += "&referrer=" + encodeURIComponent("utm_source=" + src + "&utm_medium=social&utm_campaign=shorts");
   });
   if (os === "ios") document.querySelectorAll('[data-only="android"]').forEach(function(e){ e.remove(); });
 })();
