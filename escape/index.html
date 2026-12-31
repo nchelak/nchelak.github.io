@@ -7,57 +7,104 @@
 <meta name="description" content="無料で遊べる脱出ゲーム「ESCAPE」シリーズ。ヒント付きで、初めての方も最後まで遊べます。">
 <meta property="og:title" content="無料の脱出ゲーム「ESCAPE」シリーズ">
 <meta property="og:description" content="洋館、古代遺跡、和室、深海研究所、洞窟。5つの部屋から脱出しよう。">
-<meta property="og:image" content="https://nchelak.github.io/escape/icon3.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://nchelak.github.io/escape/room3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3f3fc">
+<link rel="icon" href="logo.png">
 <style>
-body{margin:0;background:#1d1410;color:#fff6e2;font-family:system-ui,sans-serif;line-height:1.6}
-main{max-width:560px;margin:0 auto;padding:28px 16px 48px}
-h1{font-size:1.4rem;margin:0 0 4px;text-align:center}
-.lead{text-align:center;color:#d9c5a3;margin:0 0 20px;font-size:.95rem}
-.app{display:flex;gap:14px;background:#2d211a;border:1px solid #54402f;border-radius:14px;padding:14px;margin:12px 0}
-.app img{width:76px;height:76px;border-radius:16px;flex:none}
-h2{font-size:1.05rem;margin:0}.app p{margin:2px 0 8px;font-size:.88rem;color:#d9c5a3}
-.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
-.btns a{display:block;height:44px}.btns a img{display:block;border-radius:0}
-.btns a[data-os="ios"] img{width:auto;height:44px}
-/* Google Play の公式画像は上下に余白があるので、見た目の高さを App Store と同じ 44px にそろえる */
-.btns a[data-os="android"] img{width:auto;height:57.3px;margin:-6.65px 0}
-.ans{background:#fcf3e2;color:#2b1e14;border-radius:14px;padding:14px 16px;margin:0 0 22px}.ans h2{font-size:1.1rem;text-align:center;margin:0 0 8px}
-.ans .qa{border-top:1px solid #e0d0b2;padding:12px 0}.ans .qa img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 8px;border-radius:8px}.ans summary{cursor:pointer;font-weight:700;text-align:center}.ans .qa p{text-align:center}
-.ans p{margin:8px 0 0}.ans b{color:#b3261e;font-size:1.25rem}.ans .old{border-top:1px solid #e0d0b2;margin-top:12px;padding-top:10px}.ans .old .qa{margin-top:10px}.ans .next{text-align:center;font-size:.9rem;margin:6px 0 0}.ans .next a{color:#8a3b12;font-weight:700}
-.other{margin-top:32px;padding-top:22px;border-top:1px solid #54402f}.other h3{font-size:1rem;margin:0;text-align:center}
-.foot{text-align:center;font-size:.85rem}.foot a{color:#d9c5a3}
-.legal{text-align:center;font-size:.72rem;color:#a8957a;margin-top:18px}
+@font-face{font-family:"MPR";src:url(font.woff2) format("woff2");font-weight:800;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#22304a;--sub:#55627a;--line:#dbe4ec;--sky:#e3f3fc;--yel:#ffcd4f;--red:#c9301f}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+h1,h2,h3,summary,.brand,.go{font-family:"MPR","Hiragino Maru Gothic ProN",system-ui,sans-serif;font-weight:800;line-height:1.4;word-break:auto-phrase}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.top{background:var(--sky);padding:16px 0 92px}
+.brand{display:flex;align-items:center;gap:10px;font-size:1rem}
+.brand img{width:40px;height:40px;border-radius:50%}
+h1{font-size:clamp(1.55rem,6.4vw,2.3rem);margin:22px 0 4px;text-align:center}
+p{word-break:auto-phrase;text-wrap:pretty}
+.lead{text-align:center;margin:0;color:var(--sub)}
+.ans{background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(34,48,74,.13);padding:20px 18px;max-width:520px;margin:-70px auto 0;text-align:center}
+.ans h2{font-size:1.2rem;margin:0 0 12px}
+.qa>img{display:block;width:100%;max-width:400px;height:auto;margin:0 auto 14px;border-radius:12px}
+.ans summary{list-style:none;cursor:pointer}.ans summary::-webkit-details-marker{display:none}
+.qa summary{background:var(--yel);border-radius:14px;padding:13px 16px;font-size:1.08rem;max-width:400px;margin:0 auto}
+.qa details[open] summary{background:#f1f4f7;color:var(--sub);padding:7px 16px;font-size:.95rem}
+.qa p{margin:10px 0 0}.qa b{color:var(--red);font-size:1.7rem;font-family:"MPR",system-ui,sans-serif;margin-left:4px;vertical-align:-2px}
+.go{display:inline-block;margin:18px 0 0;color:#0b62a8;text-underline-offset:4px}
+.old{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.old>summary{color:var(--sub);font-size:.98rem;text-decoration:underline;text-underline-offset:4px}.old .qa{margin-top:22px}
+summary:focus-visible,a:focus-visible{outline:3px solid #0b62a8;outline-offset:3px}
+.games{padding-top:44px}.games h2,.more h2{font-size:1.4rem;margin:0;text-align:center}.games>p{text-align:center;color:var(--sub);margin:4px 0 20px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.game{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.room{display:block;width:100%;height:auto}
+.body{display:grid;grid-template-columns:72px 1fr;gap:4px 14px;padding:14px 16px 18px}
+.icon{width:72px;height:72px;border-radius:16px}
+.body h3{font-size:1.1rem;margin:0}.body p{margin:3px 0 0;font-size:.93rem;color:var(--sub)}.body .lv{color:var(--ink);font-size:.86rem;font-weight:600}
+.btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.btns a{display:block;height:48px}.btns img{display:block;width:auto}
+.btns a[data-os="ios"] img{height:48px}
+/* Google Play の公式画像は上下に余白があるので、見た目の高さを App Store と同じ 48px にそろえる */
+.btns a[data-os="android"] img{height:62.5px;margin:-7.25px 0}
+.more{margin-top:48px}.more .game{max-width:520px;margin:16px auto 0}
+footer{background:#f3f6f9;margin-top:52px;padding:26px 0 34px;font-size:.88rem;color:var(--sub);text-align:center}footer p{margin:0 0 8px}footer a{color:inherit}.legal{font-size:.74rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-<h1>無料の脱出ゲーム<br>「ESCAPE」シリーズ</h1>
-<p class="lead">困ったらヒントあり。<br>どの作品から始めても遊べます。</p>
+<header class="top"><div class="wrap">
+<div class="brand"><img src="logo.png" alt="" width="40" height="40">CHELAK GAMES</div>
+<h1>謎解きと、無料の脱出ゲーム</h1>
+<p class="lead">「ESCAPE」シリーズ公式ページ</p>
+</div></header>
+<main class="wrap">
 <!-- 動画の謎の答え。data-from の時刻を過ぎたものだけ表示する。問題は動画の問題カードの画像(q番号.png)で出す。新しい動画は上に足す -->
 <section class="ans" id="ans" hidden><h2>動画の謎の答え</h2>
-<div class="qa" data-from="2027-01-07T19:55:00+09:00" hidden><img src="q5.png" alt="5＞0、2＜0、5 ? 2。？は＞と＜のどっち？" width="600" height="435"><details><summary>答えを見る</summary><p>答えは <b>＜</b></p><p>じゃんけんで立てる指の数です。5（パー）は 2（チョキ）に負けます。</p></details></div>
-<div class="qa" data-from="2027-01-05T19:55:00+09:00" hidden><img src="q4.png" alt="世の中ね 顔か???か なのよ。？に入るひらがな3文字は？" width="600" height="435"><details><summary>答えを見る</summary><p>答えは <b>おかね</b></p><p>逆から読んでも同じ文になる回文です。</p></details></div>
-<div class="qa" data-from="2027-01-03T19:55:00+09:00" hidden><img src="q3.png" alt="1+2=3、3+6=7、7+9=4、8+8=?。？に入る数字は？" width="600" height="435"><details><summary>答えを見る</summary><p>答えは <b>4</b></p><p>漢数字の画数の足し算です。八（2画）+ 八（2画）= 4。</p></details></div>
-<div class="qa" data-from="2027-01-01T19:55:00+09:00" hidden><img src="q2.png" alt="66→36→18→?。？に入る数字は？" width="600" height="435"><details><summary>答えを見る</summary><p>答えは <b>8</b></p><p>十の位と一の位を掛けていました。6×6=36、3×6=18、1×8=8。</p></details></div>
-<div class="qa" data-from="2026-12-30T19:55:00+09:00" hidden><img src="q1.png" alt="小 ? 中 人 親。？に入る漢字は？" width="600" height="435"><details><summary>答えを見る</summary><p>答えは <b>薬</b></p><p>小指・薬指・中指・人差し指・親指の順です。</p></details></div>
-<p class="next">次は部屋ごと解いてみませんか？<br><a href="#apps">無料の脱出ゲームを選ぶ ↓</a></p>
+<div class="qa" data-from="2027-01-07T19:55:00+09:00" hidden><img src="q5.png" alt="5＞0、2＜0、5 ? 2。？は＞と＜のどっち？" width="600" height="426"><details><summary>答えを見る</summary><p>答えは <b>＜</b></p><p>じゃんけんで立てる指の数です。<br>5（パー）は 2（チョキ）に負けます。</p></details></div>
+<div class="qa" data-from="2027-01-05T19:55:00+09:00" hidden><img src="q4.png" alt="世の中ね 顔か???か なのよ。？に入るひらがな3文字は？" width="600" height="426"><details><summary>答えを見る</summary><p>答えは <b>おかね</b></p><p>逆から読んでも同じ文になる回文です。</p></details></div>
+<div class="qa" data-from="2027-01-03T19:55:00+09:00" hidden><img src="q3.png" alt="1+2=3、3+6=7、7+9=4、8+8=?。？に入る数字は？" width="600" height="426"><details><summary>答えを見る</summary><p>答えは <b>4</b></p><p>漢数字の画数の足し算です。<br>八（2画）+ 八（2画）= 4。</p></details></div>
+<div class="qa" data-from="2027-01-01T19:55:00+09:00" hidden><img src="q2.png" alt="66→36→18→?。？に入る数字は？" width="600" height="426"><details><summary>答えを見る</summary><p>答えは <b>8</b></p><p>十の位と一の位を掛けていました。6×6=36、3×6=18、1×8=8。</p></details></div>
+<div class="qa" data-from="2026-12-30T19:55:00+09:00" hidden><img src="q1.png" alt="小 ? 中 人 親。？に入る漢字は？" width="600" height="426"><details><summary>答えを見る</summary><p>答えは <b>薬</b></p><p>小指・薬指・中指・人差し指・親指の順です。</p></details></div>
+<a class="go" href="#games">次は脱出ゲームに挑戦 ↓</a>
 <details class="old" id="old" hidden><summary>これまでの謎を見る</summary></details></section>
-<div id="apps">
-<div class="app"><img src="icon3.png" alt=""><div><h2>ESCAPE#3 和風の謎解き</h2><p>和室に隠された紙切れの謎を解く。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6835065223"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape3"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
-<div class="app"><img src="icon1.png" alt=""><div><h2>洋館の謎解き</h2><p>レトロな書斎からの脱出。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6806768869"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape1"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
-<div class="app"><img src="icon2.png" alt=""><div><h2>ESCAPE2 古代遺跡の謎解き</h2><p>石板の謎を解いて遺跡から脱出。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6813151314"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape2"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
-<div class="app"><img src="icon5.png" alt=""><div><h2>ESCAPE#5 洞窟遺跡の謎解き</h2><p>洞窟の廃屋と結社の謎。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6844852468"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape5"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
-<!-- escape4 の iOS 版は審査中。公開されたら App Store のボタンを足す -->
-<div class="app" data-only="android"><img src="icon4.png" alt=""><div><h2>ESCAPE#4 深海研究所の謎解き</h2><p>浸水した海底の研究所からの脱出。（Android）</p><div class="btns"><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape4"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
+<section class="games" id="games">
+<h2>無料の脱出ゲーム</h2>
+<p>困ったらヒントも答えも見られます。</p>
+<div class="grid">
+<article class="game">
+<img class="room" src="room3.jpg" alt="" width="960" height="540" loading="lazy">
+<div class="body"><img class="icon" src="icon3.png" alt="" width="72" height="72" loading="lazy"><div class="txt"><h3>ESCAPE#3 和風の謎解き</h3><p>和室に隠された謎を解いて脱出。</p><p class="lv">難易度 5 / 5</p></div><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6835065223"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape3"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div>
+</article>
+<article class="game">
+<img class="room" src="room1.jpg" alt="" width="960" height="540" loading="lazy">
+<div class="body"><img class="icon" src="icon1.png" alt="" width="72" height="72" loading="lazy"><div class="txt"><h3>洋館の謎解き</h3><p>レトロな書斎からの脱出。</p><p class="lv">難易度 4 / 5</p></div><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6806768869"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape1"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div>
+</article>
+<article class="game">
+<img class="room" src="room2.jpg" alt="" width="960" height="540" loading="lazy">
+<div class="body"><img class="icon" src="icon2.png" alt="" width="72" height="72" loading="lazy"><div class="txt"><h3>ESCAPE2 古代遺跡の謎解き</h3><p>石板の謎を解いて遺跡から脱出。</p><p class="lv">難易度 5 / 5</p></div><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6813151314"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape2"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div>
+</article>
+<article class="game">
+<img class="room" src="room5.jpg" alt="" width="960" height="540" loading="lazy">
+<div class="body"><img class="icon" src="icon5.png" alt="" width="72" height="72" loading="lazy"><div class="txt"><h3>ESCAPE#5 洞窟遺跡の謎解き</h3><p>はぐれた仲間を探して洞窟から脱出。</p><p class="lv">難易度 4 / 5</p></div><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6844852468"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape5"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div>
+</article>
+<!-- escape4 の iOS 版は審査中。公開されたら App Store のボタンを足し、data-only を外す -->
+<article class="game" data-only="android">
+<img class="room" src="room4.jpg" alt="" width="960" height="540" loading="lazy">
+<div class="body"><img class="icon" src="icon4.png" alt="" width="72" height="72" loading="lazy"><div class="txt"><h3>ESCAPE#4 深海研究所の謎解き</h3><p>浸水する海底の研究所から脱出。</p><p class="lv">難易度 3 / 5</p></div><div class="btns"><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape4"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div>
+</article>
 </div>
-<section class="other">
-<h3>1問ずつ解きたい人には</h3>
-<div class="app"><img src="icon_nazotecho.png" alt=""><div><h2>謎解き毎週新作 - 謎手帖</h2><p>毎週金曜19時に新しい謎が届く、無料の謎解きアプリ。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6838404555"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.nazotecho"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
 </section>
-<p class="foot"><a href="../privacy.html">プライバシーポリシー</a></p>
-<p class="legal">App Store は Apple Inc. のサービスマークです。Google Play および Google Play ロゴは Google LLC の商標です。</p>
+<section class="more">
+<h2>1問ずつ解きたい人には</h2>
+<article class="game"><div class="body"><img class="icon" src="icon_nazotecho.png" alt="" width="72" height="72" loading="lazy"><div class="txt"><h3>謎解き毎週新作 - 謎手帖</h3><p>毎週金曜19時に新しい謎が届く、無料の謎解きアプリ。</p></div><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6838404555"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.nazotecho"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></article>
+</section>
 </main>
+<footer><div class="wrap">
+<p>アプリはすべて無料です（広告あり）。</p>
+<p><a href="../privacy.html">プライバシーポリシー</a></p>
+<p class="legal">App Store は Apple Inc. のサービスマークです。Google Play および Google Play ロゴは Google LLC の商標です。</p>
+</div></footer>
 <script>
 (function(){
   document.querySelectorAll("#ans .qa").forEach(function(e){
