@@ -23,8 +23,8 @@ h2{font-size:1.05rem;margin:0}.app p{margin:2px 0 8px;font-size:.88rem;color:#d9
 /* Google Play の公式画像は上下に余白があるので、見た目の高さを App Store と同じ 44px にそろえる */
 .btns a[data-os="android"] img{width:auto;height:57.3px;margin:-6.65px 0}
 .ans{background:#fcf3e2;color:#2b1e14;border-radius:14px;padding:14px 16px;margin:0 0 22px}.ans h2{font-size:1.1rem;text-align:center;margin:0 0 8px}
-.ans details{border-top:1px solid #e0d0b2;padding:10px 0}.ans summary{cursor:pointer;font-weight:700}.ans summary span{display:block;font-weight:400;font-size:.88rem;color:#604c3a}
-.ans p{margin:8px 0 0}.ans b{color:#b3261e;font-size:1.25rem}.ans .next{text-align:center;font-size:.9rem;margin:6px 0 0}.ans .next a{color:#8a3b12;font-weight:700}
+.ans .qa{border-top:1px solid #e0d0b2;padding:12px 0}.ans .qa img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 8px;border-radius:8px}.ans summary{cursor:pointer;font-weight:700;text-align:center}.ans .qa p{text-align:center}
+.ans p{margin:8px 0 0}.ans b{color:#b3261e;font-size:1.25rem}.ans .old{border-top:1px solid #e0d0b2;margin-top:12px;padding-top:10px}.ans .old .qa{margin-top:10px}.ans .next{text-align:center;font-size:.9rem;margin:6px 0 0}.ans .next a{color:#8a3b12;font-weight:700}
 .other{margin-top:32px;padding-top:22px;border-top:1px solid #54402f}.other h3{font-size:1rem;margin:0;text-align:center}
 .foot{text-align:center;font-size:.85rem}.foot a{color:#d9c5a3}
 .legal{text-align:center;font-size:.72rem;color:#a8957a;margin-top:18px}
@@ -34,14 +34,15 @@ h2{font-size:1.05rem;margin:0}.app p{margin:2px 0 8px;font-size:.88rem;color:#d9
 <main>
 <h1>無料の脱出ゲーム<br>「ESCAPE」シリーズ</h1>
 <p class="lead">困ったらヒントあり。<br>どの作品から始めても遊べます。</p>
-<!-- 動画の謎の答え。data-from の時刻を過ぎたものだけ表示する。新しい動画は上に足す -->
+<!-- 動画の謎の答え。data-from の時刻を過ぎたものだけ表示する。問題は動画の問題カードの画像(q番号.png)で出す。新しい動画は上に足す -->
 <section class="ans" id="ans" hidden><h2>動画の謎の答え</h2>
-<details data-from="2027-01-07T19:55:00+09:00" hidden><summary>答えを見る<span>5 ? 2　？は ＞ と ＜ のどっち？</span></summary><p>答えは <b>＜</b></p><p>じゃんけんで立てる指の数です。5（パー）は 2（チョキ）に負けます。</p></details>
-<details data-from="2027-01-05T19:55:00+09:00" hidden><summary>答えを見る<span>世の中ね 顔か???か なのよ</span></summary><p>答えは <b>おかね</b></p><p>逆から読んでも同じ文になる回文です。</p></details>
-<details data-from="2027-01-03T19:55:00+09:00" hidden><summary>答えを見る<span>8 + 8 = ?</span></summary><p>答えは <b>4</b></p><p>漢数字の画数の足し算です。八（2画）+ 八（2画）= 4。</p></details>
-<details data-from="2027-01-01T19:55:00+09:00" hidden><summary>答えを見る<span>66→36→18→?</span></summary><p>答えは <b>8</b></p><p>十の位と一の位を掛けていました。6×6=36、3×6=18、1×8=8。</p></details>
-<details data-from="2026-12-30T19:55:00+09:00" hidden><summary>答えを見る<span>小 ? 中 人 親</span></summary><p>答えは <b>薬</b></p><p>小指・薬指・中指・人差し指・親指の順です。</p></details>
-<p class="next">次は部屋ごと解いてみませんか？<br><a href="#apps">無料の脱出ゲームを選ぶ ↓</a></p></section>
+<div class="qa" data-from="2027-01-07T19:55:00+09:00" hidden><img src="q5.png" alt="5＞0、2＜0、5 ? 2。？は＞と＜のどっち？" width="600" height="435"><details><summary>答えを見る</summary><p>答えは <b>＜</b></p><p>じゃんけんで立てる指の数です。5（パー）は 2（チョキ）に負けます。</p></details></div>
+<div class="qa" data-from="2027-01-05T19:55:00+09:00" hidden><img src="q4.png" alt="世の中ね 顔か???か なのよ。？に入るひらがな3文字は？" width="600" height="435"><details><summary>答えを見る</summary><p>答えは <b>おかね</b></p><p>逆から読んでも同じ文になる回文です。</p></details></div>
+<div class="qa" data-from="2027-01-03T19:55:00+09:00" hidden><img src="q3.png" alt="1+2=3、3+6=7、7+9=4、8+8=?。？に入る数字は？" width="600" height="435"><details><summary>答えを見る</summary><p>答えは <b>4</b></p><p>漢数字の画数の足し算です。八（2画）+ 八（2画）= 4。</p></details></div>
+<div class="qa" data-from="2027-01-01T19:55:00+09:00" hidden><img src="q2.png" alt="66→36→18→?。？に入る数字は？" width="600" height="435"><details><summary>答えを見る</summary><p>答えは <b>8</b></p><p>十の位と一の位を掛けていました。6×6=36、3×6=18、1×8=8。</p></details></div>
+<div class="qa" data-from="2026-12-30T19:55:00+09:00" hidden><img src="q1.png" alt="小 ? 中 人 親。？に入る漢字は？" width="600" height="435"><details><summary>答えを見る</summary><p>答えは <b>薬</b></p><p>小指・薬指・中指・人差し指・親指の順です。</p></details></div>
+<p class="next">次は部屋ごと解いてみませんか？<br><a href="#apps">無料の脱出ゲームを選ぶ ↓</a></p>
+<details class="old" id="old" hidden><summary>これまでの謎を見る</summary></details></section>
 <div id="apps">
 <div class="app"><img src="icon3.png" alt=""><div><h2>ESCAPE#3 和風の謎解き</h2><p>和室に隠された紙切れの謎を解く。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6835065223"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape3"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
 <div class="app"><img src="icon1.png" alt=""><div><h2>洋館の謎解き</h2><p>レトロな書斎からの脱出。</p><div class="btns"><a data-os="ios" href="https://apps.apple.com/jp/app/id6806768869"><img src="badge_appstore_ja.svg" alt="App Storeからダウンロード"></a><a data-os="android" href="https://play.google.com/store/apps/details?id=com.chelak.escape1"><img src="badge_googleplay_ja.png" alt="Google Playで手に入れよう"></a></div></div></div>
@@ -59,8 +60,11 @@ h2{font-size:1.05rem;margin:0}.app p{margin:2px 0 8px;font-size:.88rem;color:#d9
 </main>
 <script>
 (function(){
-  document.querySelectorAll("#ans details").forEach(function(e){
-    if (Date.now() >= Date.parse(e.dataset.from)) { e.hidden = false; document.getElementById("ans").hidden = false; }
+  document.querySelectorAll("#ans .qa").forEach(function(e){
+    if (Date.now() < Date.parse(e.dataset.from)) return;
+    var box = document.getElementById("ans"), old = document.getElementById("old");
+    if (box.hidden) box.hidden = false; else { old.appendChild(e); old.hidden = false; } // 最新の1問だけ開いて見せ、古い問題は畳む
+    e.hidden = false;
   });
   var ua = navigator.userAgent;
   var os = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document) ? "ios" : /Android/.test(ua) ? "android" : "";
